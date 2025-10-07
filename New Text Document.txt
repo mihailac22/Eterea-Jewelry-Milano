@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>bijuterii. cadouri.</title>
+  <meta name="description" content="Bijuterii premium — coliere, inele, cercei. Tonuri aurii și bej, eleganță contemporană." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --beige:#f8f5f0; --gold:#c8aa6e; --gold-2:#b59558;
+      --ink:#2a2a2a; --muted:#6b614f; --white:#fff;
+      --ring:0 0 0 .2rem rgba(200,170,110,.25), 0 12px 28px rgba(200,170,110,.25);
+    }
+.brand{
+  padding:40px 20px 10px;
+  text-align:center;
+  background:linear-gradient(180deg,#fff, #f8f5f0 85%);
+}
+
+.logo{
+  max-height:140px;
+  width:auto;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,.08))
+          brightness(1.05)
+          contrast(1.05);
+  transition: all .4s ease;
+}
+
+.logo:hover{
+  transform: scale(1.04);
+  filter: drop-shadow(0 12px 28px rgba(200,170,110,.35))
+          brightness(1.15);
+}
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--beige);color:var(--ink);font:400 16px/1.6 "Poppins",system-ui,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{max-width:1200px;margin-inline:auto;padding-inline:20px}
+
+    /* header + nav */
+    header.site{background:linear-gradient(180deg,#fff,var(--beige));border-bottom:1px solid #e8dfca}
+    .brand{padding:36px 20px 18px;text-align:center}
+    .brand h1{font:600 42px/1.2 "Playfair Display",serif;letter-spacing:2px;color:var(--gold-2);margin:0}
+
+    nav.main{
+      position:sticky;top:0;z-index:60;background:rgba(255,255,255,.7);
+      border-bottom:1px solid #eee4d0;box-shadow:0 2px 8px rgba(0,0,0,.05);
+      backdrop-filter:saturate(160%) blur(0px);transition:backdrop-filter .35s ease, background .35s ease, box-shadow .35s ease;
+    }
+    nav.main.is-scrolled{background:rgba(255,255,255,.65);backdrop-filter:saturate(160%) blur(16px);box-shadow:0 10px 30px rgba(200,170,110,.18)}
+    nav .row{display:flex;gap:18px;justify-content:center;align-items:center;padding:12px;flex-wrap:wrap}
+    .nav-link{padding:.45rem .8rem;border-radius:10px;transition:.25s}
+    .nav-link:hover{background:#fbf8f2;color:var(--gold-2)}
+
+    .dropdown{position:relative}
+    .dropdown > button{background:transparent;border:0;cursor:pointer;font:600 15px/1 "Poppins";padding:.45rem .8rem;border-radius:10px;transition:.25s}
+    .dropdown > button:hover{background:#fbf8f2;color:var(--gold-2)}
+    .menu{position:absolute;left:50%;top:110%;transform:translateX(-50%);min-width:180px;background:#fff;border:1px solid #f0e8d7;border-radius:12px;box-shadow:0 16px 40px rgba(200,170,110,.18);padding:6px;display:none}
+    .menu a{display:block;padding:.7rem .8rem;border-radius:8px}
+    .menu a:hover{background:#fbf8f2;color:var(--gold-2)}
+    .dropdown:focus-within .menu,.dropdown:hover .menu{display:block}
+
+    /* HERO – slideshow cu fade */
+    .hero{position:relative;min-height:66vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
+    .hero .slides{position:absolute;inset:0}
+    .hero .slide{
+      position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;
+      opacity:0;transition:opacity 1s ease;will-change:opacity;
+    }
+    .hero .slide.active{opacity:1}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.42))}
+    .hero > .content{position:relative;z-index:1;max-width:720px;padding:20px}
+    .hero h2{font:500 48px/1.1 "Playfair Display",serif;color:#fffaf3;margin:0 0 10px;text-shadow:0 10px 35px rgba(0,0,0,.35)}
+    .hero p{opacity:.95;margin:0 0 20px}
+    .btn{display:inline-block;background:var(--gold);color:#fff;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;letter-spacing:.3px;box-shadow:0 8px 22px rgba(200,170,110,.25);transition:.25s}
+    .btn:hover{background:var(--gold-2);transform:translateY(-2px)}
+
+    /* sections + grids */
+    section.section{padding:56px 0}
+    .section h3{font:600 32px/1.2 "Playfair Display",serif;color:var(--gold-2);text-align:center;margin:0 0 18px}
+    .lead{text-align:center;color:var(--muted);margin:0 0 24px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+
+    /* CARD – efect aur lichid */
+    .card{
+      position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.06);transition:.25s
+    }
+    .card::after{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;
+      background:radial-gradient(120px 60px at var(--mx,80%) var(--my,20%), rgba(200,170,110,.25), transparent 60%);
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:var(--ring)}
+    .card:hover::after{opacity:1}
+    .card .thumb{height:250px;object-fit:cover;width:100%}
+    .card .info{padding:14px}
+    .card .name{font:600 18px/1.25 "Playfair Display",serif;margin:0 0 6px}
+    .price{color:var(--gold-2);font-weight:700}
+    .old{margin-left:.45rem;color:#8c7a5a;text-decoration:line-through;font-weight:500}
+    .mini{font-size:.92rem;color:var(--muted)}
+
+    /* modal (product page) */
+    dialog.modal{border:0;border-radius:18px;padding:0;width:min(980px,92vw);box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden}
+    .modal::backdrop{background:rgba(0,0,0,.4)}
+    .product{display:grid;grid-template-columns:1.05fr 1fr}
+    .product .photo{background:#fff;min-height:360px}
+    .product .photo img{width:100%;height:100%;object-fit:cover}
+    .product .detail{padding:22px}
+    .product h4{font:600 28px/1.2 "Playfair Display",serif;color:var(--gold-2);margin:0 0 8px}
+    .product .price{font-size:20px;margin:2px 0 14px}
+    .product p{margin:0 0 12px}
+    .specs{margin-top:12px;border-top:1px solid #eee;padding-top:10px}
+    .specs dt{font-weight:700;margin-top:8px}
+    .specs dd{margin:0;color:#444}
+    .toolbar{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn.secondary{background:#fbf8f2;color:var(--gold-2)}
+    .close-x{position:absolute;top:10px;right:12px;background:#fff;border:0;border-radius:12px;padding:6px 10px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    @media (max-width:900px){.product{grid-template-columns:1fr}}
+
+    /* ABOUT bombastic */
+    .about{position:relative;isolation:isolate}
+    .about .wrap{
+      display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;
+      background:linear-gradient(135deg,#fff 0%,#fff8ea 40%,#f5e9cf 100%);
+      border:1px solid #eadfca;border-radius:22px;box-shadow:0 20px 60px rgba(200,170,110,.25);
+      padding:28px;overflow:hidden;
+    }
+    .about .wrap::before{content:"";position:absolute;inset:-2px;border-radius:24px;z-index:-1;background:conic-gradient(from 40deg,#f7e7c3,#d6b978,#c8aa6e,#b59558,#f7e7c3);filter:blur(18px);opacity:.25}
+    .about .left h3{font:600 40px/1.15 "Playfair Display",serif;margin:0 0 8px;color:#84693a}
+    .about .left .shine{
+      font:600 52px/1.05 "Playfair Display",serif;margin:0 0 12px;
+      background:linear-gradient(90deg,#b08a44,#e3c780,#fff2bf,#b08a44);-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;text-shadow:0 10px 25px rgba(0,0,0,.12)
+    }
+    @keyframes shine{to{background-position:200% 0}}
+    .about .left p{color:#5a513f;margin:0 0 12px}
+    .badge{display:inline-block;margin:.35rem .4rem .35rem 0;padding:.45rem .75rem;border-radius:999px;background:#fff;border:1px solid #eadfca;box-shadow:0 8px 22px rgba(200,170,110,.18);font-weight:600;color:#84693a}
+    .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+    .stat{flex:1 1 160px;background:#fff;border:1px solid #eadfca;border-radius:16px;padding:16px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+    .stat .big{font:700 34px/1 "Playfair Display",serif;color:#b08a44}
+    .stat .sub{color:#6b614f}
+    .about .right{border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.12);transform:rotate(-1deg);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.2)), url('bd2cbdde-1590-4619-9cc0-5aa89078bb30.png') center/cover no-repeat;min-height:360px}
+    .ribbon{position:absolute;top:12px;left:-8px;background:linear-gradient(90deg,#c8aa6e,#b59558);color:#fff;padding:.45rem .8rem;border-top-right-radius:8px;border-bottom-right-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.15);font-weight:700;letter-spacing:.3px}
+    .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .value{background:#fff;border:1px solid #eadfca;border-radius:14px;padding:14px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+    .value b{color:#84693a}
+    .about .cta{margin-top:16px}
+    .about .cta .btn{box-shadow:0 14px 34px rgba(200,170,110,.35)}
+    @media (max-width:980px){.about .wrap{grid-template-columns:1fr}}
+
+    /* CONTACT */
+    .contact .card{
+      background:#fff;border:1px solid #eadfca;border-radius:16px;padding:18px;box-shadow:0 14px 34px rgba(200,170,110,.18);text-align:center
+    }
+    .contact a.mail{
+      display:inline-block;margin-top:8px;padding:.7rem 1.2rem;border-radius:999px;background:linear-gradient(90deg,#c8aa6e,#b59558);color:#fff;font-weight:700;letter-spacing:.3px;box-shadow:0 12px 26px rgba(200,170,110,.28)
+    }
+
+    /* REVEAL animation */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+
+    footer.site{padding:38px 20px;text-align:center;color:var(--muted)}
+    .motto{font:italic 500 16px/1.6 "Playfair Display",serif;color:#a08653;margin-top:10px}
+  </style>
+</head>
+<body>
+
+  <!-- Header + Nav -->
+  <header class="site">
+    <div class="brand">
+  <img src="eterea-logo.png" alt="Eterea Milano" class="logo">
+</div>
+    <nav class="main" aria-label="Navigație principală" id="main-nav">
+      <div class="row container">
+        <a class="nav-link" href="#colectii">Colecții</a>
+
+        <div class="dropdown">
+          <button aria-haspopup="true" aria-expanded="false">Femei ▾</button>
+          <div class="menu" role="menu">
+            <a href="#coliere" role="menuitem">Coliere</a>
+            <a href="#inele" role="menuitem">Inele</a>
+            <a href="#cercei" role="menuitem">Cercei</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button aria-haspopup="true" aria-expanded="false">Bărbați ▾</button>
+          <div class="menu" role="menu">
+            <a href="#" role="menuitem">Lanțuri</a>
+            <a href="#" role="menuitem">Brățări</a>
+            <a href="#" role="menuitem">Ceasuri</a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="#despre-noi">Despre noi</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO cu slideshow -->
+  <section class="hero" id="acasa" role="banner" aria-label="Hero">
+    <div class="slides">
+      <div class="slide active" style="background-image:url('c4cabcfd-baff-4818-ac70-512c7b52be71.png')"></div>
+      <div class="slide"        style="background-image:url('a9aa8189-0427-47c0-99fa-5d9a6da5e1a1.png')"></div>
+      <div class="slide"        style="background-image:url('bd2cbdde-1590-4619-9cc0-5aa89078bb30.png')"></div>
+      <div class="slide"        style="background-image:url('af7fa2f5-c04b-4d11-a3f8-78b5d3b78da1.png')"></div>
+    </div>
+    <div class="content container">
+      <h2>Strălucește cu eleganță</h2>
+      <p>Bijuterii create pentru momente ce merită să fie amintite. Tonuri aurii și bej, finisaje impecabile.</p>
+      <a class="btn" href="#coliere">Vezi colierele</a>
+    </div>
+  </section>
+
+  <!-- Colecții -->
+  <section class="section container reveal" id="colectii">
+    <h3>Colecții</h3>
+    <p class="lead">Exploră selecții atent curate pentru femei.</p>
+    <div class="grid">
+      <a class="card" href="#coliere">
+        <img class="thumb" src="bd2cbdde-1590-4619-9cc0-5aa89078bb30.png" alt="Colecția coliere femei">
+        <div class="info">
+          <div class="name">Coliere femei</div>
+          <div class="mini">Piese care desenează decolteul</div>
+        </div>
+      </a>
+      <a class="card" href="#inele">
+        <img class="thumb" src="38ab46dc-4ded-479e-a303-4635aa3483cb.png" alt="Colecția inele femei">
+        <div class="info">
+          <div class="name">Inele femei</div>
+          <div class="mini">Accente care spun povestea ta</div>
+        </div>
+      </a>
+      <a class="card" href="#cercei">
+        <img class="thumb" src="9e361e25-5f53-4d91-bfdb-7ae212659f4c.png" alt="Colecția cercei femei">
+        <div class="info">
+          <div class="name">Cercei femei</div>
+          <div class="mini">Lumini care încununează chipul</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- COLIERE FEMEI -->
+  <section class="section container reveal" id="coliere" aria-labelledby="h-coliere">
+    <h3 id="h-coliere">Coliere femei</h3>
+    <div class="grid" id="grid-coliere"></div>
+  </section>
+
+  <!-- INELE FEMEI -->
+  <section class="section container reveal" id="inele" aria-labelledby="h-inele">
+    <h3 id="h-inele">Inele femei</h3>
+    <div class="grid" id="grid-inele"></div>
+  </section>
+
+  <!-- CERCEI FEMEI -->
+  <section class="section container reveal" id="cercei" aria-labelledby="h-cercei">
+    <h3 id="h-cercei">Cercei femei</h3>
+    <div class="grid" id="grid-cercei"></div>
+  </section>
+
+  <!-- DESPRE NOI -->
+  <section class="section container about reveal" id="despre-noi" aria-labelledby="h-despre">
+    <span class="ribbon">Despre noi</span>
+    <div class="wrap">
+      <div class="left">
+        <h3 id="h-despre">Atelierul nostru de finețe</h3>
+        <div class="shine">Bijuterii care spun povești</div>
+        <p>Suntem un atelier independent, născut din dragoste pentru detalii și lumină. Fiecare piesă este finisată manual, calibrată să reflecte echilibrul perfect între clasă și personalitate.</p>
+        <div>
+          <span class="badge">Plating premium &amp; finisaj oglindă</span>
+          <span class="badge">Pietre atent selecționate</span>
+          <span class="badge">Cutie cadou inclusă</span>
+          <span class="badge">Garanție 24 luni</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="big" data-counter="10">10+</div><div class="sub">ani experiență</div></div>
+          <div class="stat"><div class="big" data-counter="5000">5.000+</div><div class="sub">clienți fericiți</div></div>
+          <div class="stat"><div class="big" data-counter="120">120+</div><div class="sub">colecții lansate</div></div>
+        </div>
+        <div class="values">
+          <div class="value"><b>Design</b> — croim forme care avantajează, nu doar strălucesc.</div>
+          <div class="value"><b>Materiale</b> — finisaje premium, plăcuțe cu aur sau argint, pietre fațetate.</div>
+          <div class="value"><b>Etică</b> — selecție responsabilă, producție în loturi mici.</div>
+        </div>
+        <div class="cta"><a href="#colectii" class="btn">Descoperă colecțiile</a></div>
+      </div>
+      <div class="right" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section container contact reveal" id="contact" aria-labelledby="h-contact">
+    <h3 id="h-contact">Contact</h3>
+    <p class="lead">Ai o întrebare, vrei o recomandare sau dorești o comandă personalizată?</p>
+    <div class="grid">
+      <div class="card">
+        <div class="name">Trimite-ne un e-mail</div>
+        <p class="mini">Răspundem cu plăcere — în mod obișnuit în aceeași zi.</p>
+        <a class="mail" href="mailto:mihaiac220@gmail.com">mihaiac220@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    © <span id="year"></span> bijuterii. cadouri.
+    <div class="motto">„Bijuterii care nu doar se poartă — se trăiesc.”</div>
+  </footer>
+
+  <!-- Modal (Product page) -->
+  <dialog class="modal" id="product-modal" aria-label="Detalii produs">
+    <button class="close-x" onclick="closeModal()" aria-label="Închide">✕</button>
+    <div class="product" id="modal-content"></div>
+  </dialog>
+
+  <script>
+    // ====== data produse (folosesc exact numele fișierelor tale, în același folder cu index.html) ======
+    const CATEGORIES = {
+      coliere: [
+        { name:"Colier Cristal Natural", price:1000, old:1200, img:"c4cabcfd-baff-4818-ac70-512c7b52be71.png",
+          desc:"Un set delicat cu cristale transparente, tăieturi marquise dispuse floral. Ideal pentru nuntă sau gală – o adiere de lumină pe piele.",
+          specs:{Material:"Aliaj premium placat cu rodiu", Pietre:"Cristale fațetate tip zirconiu", "Lungime colier":"42–47 cm (reglabil)", Ocazie:"Mireasă, seară, cocktail"} },
+        { name:"Colier Argintat Elegant", price:800, img:"a9aa8189-0427-47c0-99fa-5d9a6da5e1a1.png",
+          desc:"Design împletit, modern, cu luciu oglindă. Perfect lângă o cămașă albă sau little black dress.",
+          specs:{Material:"Aliaj placat cu argint", Finisaj:"Luciu oglindă, textură împletită", Lungime:"40–45 cm", Asortare:"Brățară în același design"} },
+        { name:"Colier Argint cu Rubin", price:3000, img:"bd2cbdde-1590-4619-9cc0-5aa89078bb30.png",
+          desc:"Accente rubinii intense pe montură de argint cu pavé strălucitor. O declarație de stil cu spirit imperial.",
+          specs:{Material:"Argint 925", Pietre:"Rubin sintetic & zirconii", Lungime:"42–47 cm", Închidere:"Carabină sigură"} },
+        { name:"Colier Tradițional cu Cristal", price:500, old:800, img:"af7fa2f5-c04b-4d11-a3f8-78b5d3b78da1.png",
+          desc:"Motiv tradițional reinterpretat modern, cristale roșii vibrante și detalii argintii lucitoare.",
+          specs:{Material:"Aliaj placat", Pietre:"Cristale roșii fațetate", Lungime:"41–46 cm", Stil:"Folk-chic, casual elegant"} }
+      ],
+      inele: [
+        { name:"Inel Ametist Regal", price:1000, img:"a43bb911-1443-428f-a878-8cdbe8b8bced.png",
+          desc:"Argint S925 cu gravuri florale și ametist diafan – talisman al calmului și al eleganței discrete.",
+          specs:{Metal:"Argint 925", Piatră:"Ametist natural", Mărime:"Reglabilă", Ambalaj:"Cutie cadou inclusă"} },
+        { name:"Inel Aur Éternité", price:1200, img:"38329726-6241-40e3-9828-960d9073aa3c.png",
+          desc:"Bandă aurie cu frunze pavate în zirconii. Un omagiu delicat adus naturii și feminității eterne.",
+          specs:{Metal:"Placaj aur", Pietre:"Zirconiu cubic", Mărime:"Multiple / ajustabil", Greutate:"Ușor, confortabil"} },
+        { name:"Inel Safir Imperial", price:3000, img:"8f8e479b-fe97-4a87-bc1a-2f5b46788a18.png",
+          desc:"Safir albastru intens încununat de un halou de cristale. Aura aristocratică într-o singură piesă.",
+          specs:{Metal:"Placaj aur", Piatră:"Safir sintetic oval", Montură:"Halou cu zirconii", Stil:"Ocazie, seară"} },
+        { name:"Inel Smarald Regină", price:4000, img:"38ab46dc-4ded-479e-a303-4635aa3483cb.png",
+          desc:"Smarald verde-emerald, tăietură pară, îmbrățișat de un halou radiant – piesă statement.",
+          specs:{Metal:"Placaj aur", Piatră:"Smarald sintetic", Detalii:"Pavé zirconii albe", Mărime:"Selectabilă"} }
+      ],
+      cercei: [
+        { name:"Cercei Aur & Safir Royal Blue", price:4000, img:"9e361e25-5f53-4d91-bfdb-7ae212659f4c.png",
+          desc:"Safire ovale adânc albastre pe montură de aur, accentuate de cristale strălucitoare.",
+          specs:{Metal:"Placat aur", Pietre:"Safir sintetic + zirconii", Sistem:"Tortiță", Greutate:"Lejer, confortabil"} },
+        { name:"Cercei Smarald African", price:5000, img:"44ff79c2-c61b-402c-9177-306ff1daec5f.png",
+          desc:"Picături de smarald cu verde intens, inspirate de lumina tropicală africană.",
+          specs:{Metal:"Placat aur", Pietre:"Smarald sintetic pară", Sistem:"Șurub", Dimensiune:"Mini drop"} },
+        { name:"Cercei Rubin Imperial", price:5000, img:"72d70092-60a8-44bc-8550-05c7359aa6f7.png",
+          desc:"Rubine tăietură emerald încadrate de un pavé sclipitor – dramă și eleganță în egală măsură.",
+          specs:{Metal:"Placat aur", Pietre:"Rubin sintetic + zirconii", Design:"Statement", Ocazie:"Seară, evenimente"} },
+        { name:"Cercei cu Perle Mediteraneene", price:6000, img:"4fa09723-43e3-4c4e-9d9d-c04b96ec14c7.png",
+          desc:"Perle sidefate suspendate de medalii aurii cu profil antic – șic atemporal.",
+          specs:{Metal:"Placat aur", Pietre:"Perle de cultură", Stil:"Vintage-chic", Sistem:"Tortiță"} }
+      ]
+    };
+
+    // ====== NAV: blur pe scroll ======
+    const nav = document.getElementById('main-nav');
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll); onScroll();
+
+    // ====== HERO Slideshow ======
+    const heroEl = document.querySelector('.hero');
+    const slides = heroEl.querySelectorAll('.slide');
+    let slideIndex = 0, timer;
+    function showNext(){ slides[slideIndex].classList.remove('active'); slideIndex = (slideIndex + 1) % slides.length; slides[slideIndex].classList.add('active'); }
+    function startSlides(){ timer = setInterval(showNext, 4500); }
+    function stopSlides(){ clearInterval(timer); }
+    slides[0].classList.add('active'); startSlides();
+    heroEl.addEventListener('mouseenter', stopSlides); heroEl.addEventListener('mouseleave', startSlides);
+
+    // ====== Card hover „aur lichid” urmărește cursorul ======
+    document.addEventListener('pointermove', e=>{
+      document.querySelectorAll('.card').forEach(card=>{
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left)+'px');
+        card.style.setProperty('--my', (e.clientY - r.top)+'px');
+      });
+    });
+
+    // ====== Randare carduri ======
+    const money = v => `${v.toLocaleString('ro-RO')} lei`;
+    const card = (p,cat,i) => `
+      <article class="card" role="button" tabindex="0"
+               aria-label="${p.name} — detalii"
+               onclick="openModal('${cat}', ${i})"
+               onkeyup="(event.key==='Enter')&&openModal('${cat}', ${i})">
+        <img class="thumb" src="${p.img}" alt="${p.name}">
+        <div class="info">
+          <div class="name">${p.name}</div>
+          <div class="price">${money(p.price)} ${p.old?`<span class='old'>${money(p.old)}</span>`:''}</div>
+          <div class="mini">click pentru detalii</div>
+        </div>
+      </article>`;
+
+    function render(){
+      document.querySelector("#grid-coliere").innerHTML = CATEGORIES.coliere.map((p,i)=>card(p,'coliere',i)).join("");
+      document.querySelector("#grid-inele").innerHTML   = CATEGORIES.inele.map((p,i)=>card(p,'inele',i)).join("");
+      document.querySelector("#grid-cercei").innerHTML  = CATEGORIES.cercei.map((p,i)=>card(p,'cercei',i)).join("");
+      document.getElementById("year").textContent = new Date().getFullYear();
+    }
+
+    // ====== Modal (pagina de produs) cu mailto ======
+    const EMAIL = "mihaiac220@gmail.com";
+    const modal = document.getElementById("product-modal");
+    const modalContent = document.getElementById("modal-content");
+
+    function makeMailto(product){
+      const subject = `Comandă: ${product.name}`;
+      const lines = [
+        `Bună,`,
+        ``,
+        `Aș dori să comand: ${product.name}`,
+        `Preț: ${money(product.price)}${product.old ? ` (redus de la ${money(product.old)})` : ""}`,
+        ``,
+        `Vă rog să-mi confirmați disponibilitatea și termenul de livrare.`,
+        ``,
+        `Mulțumesc,`,
+        `Nume: `,
+        `Telefon: `
+      ];
+      const body = encodeURIComponent(lines.join('\n'));
+      return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    }
+
+    function openModal(cat, idx){
+      const p = CATEGORIES[cat][idx];
+      const specs = Object.entries(p.specs||{}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+      modalContent.innerHTML = `
+        <div class="product">
+          <div class="photo"><img src="${p.img}" alt="${p.name}"></div>
+          <div class="detail">
+            <h4>${p.name}</h4>
+            <div class="price">${money(p.price)} ${p.old?`<span class='old'>${money(p.old)}</span>`:''}</div>
+            <p>${p.desc||""}</p>
+            <dl class="specs">${specs}</dl>
+            <div class="toolbar">
+              <a class="btn" href="${makeMailto(p)}">Adaugă în coș</a>
+              <a class="btn secondary" href="#${cat}" onclick="closeModal()">Înapoi la ${cat}</a>
+            </div>
+          </div>
+        </div>`;
+      modal.showModal();
+    }
+    function closeModal(){ modal.close(); }
+    modal.addEventListener("click",(e)=>{ const r=modal.getBoundingClientRect(); if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right) closeModal(); });
+
+    // ====== Reveal on scroll ======
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold:.15 });
+    reveals.forEach(el=>io.observe(el));
+
+    render();
+  </script>
+</body>
+</html>
